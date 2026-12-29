@@ -10,7 +10,7 @@ from contextlib import ExitStack, redirect_stdout
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-SCRIPT = Path(__file__).resolve().parents[1] / "mjqe-vpn.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "vpn.py"
 spec = importlib.util.spec_from_file_location("vpn", SCRIPT)
 vpn = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(vpn)

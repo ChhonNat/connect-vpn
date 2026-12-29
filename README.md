@@ -29,13 +29,13 @@ From a desktop terminal in the project directory, run this as your normal
 desktop user without `sudo`.
 
 ```sh
-/usr/bin/python3 -I mjqe-vpn.py --install
+/usr/bin/python3 -I vpn.py --install
 ```
 
 The installer adds **VPN Connect** to your applications menu and desktop,
 then opens the app. It replaces the previous app shortcuts and keeps existing
 VPN profiles. To open it without installing shortcuts, run
-`/usr/bin/python3 -I mjqe-vpn.py`. Repeat `--install` to update the installed copy.
+`/usr/bin/python3 -I vpn.py`. Repeat `--install` to update the installed copy.
 
 1. **VPN domain** — Enter the domain your organization gave you, such as
    `vpn.example.org`, and click **Next**. A plain HTTPS address such
@@ -85,13 +85,13 @@ To remove the installed copy, desktop shortcut and menu entry while keeping
 the VPN profile, run
 
 ```sh
-/usr/bin/python3 -I mjqe-vpn.py --uninstall
+/usr/bin/python3 -I vpn.py --uninstall
 ```
 
 To also remove all VPN profiles created by the app, disconnect them and run
 
 ```sh
-/usr/bin/python3 -I mjqe-vpn.py --purge
+/usr/bin/python3 -I vpn.py --purge
 ```
 
 New installations record profile UUIDs in `$XDG_DATA_HOME/vpn-connect`
@@ -113,7 +113,7 @@ nmcli connection delete uuid PROFILE_UUID
 ## Troubleshooting
 
 ```sh
-/usr/bin/python3 -I mjqe-vpn.py --check
+/usr/bin/python3 -I vpn.py --check
 ```
 
 This checks GTK, the desktop display, local commands, the OpenConnect plugin
