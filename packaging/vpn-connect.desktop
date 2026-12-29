@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=VPN Connect
+Comment=Connect to a GlobalProtect VPN using OpenConnect
+Icon=network-vpn
+Exec=/usr/bin/vpn-connect
+Terminal=false
+Categories=Network;
+Keywords=VPN;GlobalProtect;OpenConnect;

@@ -3,7 +3,37 @@
 A GTK 3 desktop app for GlobalProtect VPNs on Linux. The app checks
 NetworkManager for an active VPN each time it opens.
 
-## Install dependencies
+## Install with a package manager
+
+The package name is `vpn-connect`. These commands build from this checkout
+and install the local package. Installing by name requires publication first.
+See the [package publishing guide](packaging/README.md) for APT and AUR setup.
+
+On Pop!_OS, Ubuntu, or Debian, run
+
+```sh
+bash packaging/build.sh deb
+sudo apt install ./dist/vpn-connect_0.1.0-1_all.deb
+```
+
+On Arch Linux, install the build tools and dependencies, then build as your
+regular user and install the result.
+
+```sh
+sudo pacman -S --needed base-devel python python-gobject gtk3 iproute2 networkmanager openconnect networkmanager-openconnect
+bash packaging/build.sh arch
+sudo pacman -U ./dist/vpn-connect-0.1.0-1-any.pkg.tar.zst
+```
+
+Both packages add **VPN Connect** to the applications menu and provide the
+`vpn-connect` command. If you previously used `vpn.py --install`, run
+`/usr/bin/python3 -I vpn.py --uninstall` once to remove the user copy that
+can override the system menu entry. Your saved VPN profiles stay in place.
+
+To remove the system package, use `sudo apt remove vpn-connect` or
+`sudo pacman -R vpn-connect`. NetworkManager profiles are separate.
+
+## Install dependencies for a manual installation
 
 On Pop!_OS, Ubuntu, or Debian, run
 
@@ -23,7 +53,7 @@ GlobalProtect support and the NetworkManager OpenConnect plugin. NetworkManager
 must be running and managing your internet connection. If another service manages
 your network, consult your administrator before switching.
 
-## Install and sign in
+## Install manually and sign in
 
 From a desktop terminal in the project directory, run this as your normal
 desktop user without `sudo`.
@@ -76,7 +106,7 @@ If the desktop asks for confirmation, right-click the shortcut and choose
 If your VPN requires a browser, MFA, or another login step, use your IT team's
 interactive sign-in method.
 
-## Uninstall or purge
+## Remove a manual installation or purge VPN profiles
 
 Disconnect the VPN and close the app. From the project directory, run **one**
 of these commands as the same desktop user who installed it, without `sudo`.

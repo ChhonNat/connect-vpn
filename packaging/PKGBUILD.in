@@ -1,0 +1,21 @@
+pkgname=vpn-connect
+pkgver=@VERSION@
+pkgrel=@REVISION@
+pkgdesc='GTK client for GlobalProtect VPNs using OpenConnect and NetworkManager'
+arch=('any')
+url='https://github.com/ChhonNat/connect-vpn'
+license=('@LICENSE@')
+depends=('python' 'python-gobject' 'gtk3' 'iproute2' 'networkmanager' 'openconnect' 'networkmanager-openconnect')
+source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
+sha256sums=('@SHA256@')
+
+check() {
+    cd "$pkgname-$pkgver"
+    python -B -m unittest discover -s tests
+}
+
+package() {
+    cd "$pkgname-$pkgver"
+    sh packaging/install.sh "$pkgdir"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
