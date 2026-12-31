@@ -209,17 +209,15 @@ def prepare_domain(host):
             recorded_id(receipt)
         receipt.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         account = pwd.getpwuid(os.geteuid()).pw_name
-        ident = str(uuid.uuid4())
         data = (f"gateway={host},protocol=gp,cookie-flags=2,gwcert-flags=2,"
                 "gateway-flags=2,resolve-flags=2")
         added = run([NM, "connection", "add", "type", "vpn", "vpn-type", "openconnect",
                      "con-name", profile_name(host), "ifname", "*", "connection.permissions", "user:" + account,
-                     "connection.autoconnect", "no", "connection.uuid", ident, "vpn.data", data], timeout=60)
+                     "connection.autoconnect", "no", "vpn.data", data], timeout=60)
         if added.returncode:
             raise Problem("Could not create the VPN profile. Check the OpenConnect plugin and your "
                           "permission to add NetworkManager connections.") from None
-        if profile_id(host) != ident:
-            raise Problem("Could not verify the new VPN profile.")
+        ident = profile_id(host)
         write_file(receipt, (ident + "\n").encode(), 0o600)
     current = active_state(ident)[1]
     if current == "inactive":
